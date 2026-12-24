@@ -65,6 +65,34 @@ $('valpack').onclick = ev => meter(CERVEZAS[actual].id, $('principal'));
 addEventListener('resize', () => { ajustarGigante(); lupa(); });
 let ult = false; addEventListener('scroll', () => { if (ult || quieto.matches || scrollY > innerHeight * 1.2) return; ult = true; requestAnimationFrame(() => { ult = false; document.querySelectorAll('.vitrina [data-prof]').forEach(c => c.style.transform = `translateY(${scrollY * c.dataset.prof}px)`); $('gigante').style.transform = `translateY(${scrollY * .28}px)`; }); }, { passive: true });
 
+/* desplazamiento suave: la rueda del mouse avanza con inercia y los enlaces viajan hasta su sección.
+   El touchpad y el dedo ya son suaves de fábrica, así que no se tocan. */
+let viaje = 0, meta = null, y = 0, puesto = 0;
+const tope = () => document.documentElement.scrollHeight - innerHeight, poner = v => { y = v; scrollTo({ top: v, behavior: 'instant' }); puesto = scrollY; };
+const frenar = () => { cancelAnimationFrame(viaje); viaje = 0; meta = null; };
+function irA(el) {
+  const destino = () => Math.max(0, Math.min(tope(), el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) - 60));
+  frenar(); if (quieto.matches) return poner(destino());
+  const de = scrollY, dura = Math.min(1500, 700 + Math.abs(destino() - de) * .16); let t0; puesto = de;
+  const paso = t => { t0 ??= t; if (Math.abs(scrollY - puesto) > 2) return frenar(); const p = Math.min(1, (t - t0) / dura), k = p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2; poner(de + (destino() - de) * k); viaje = p < 1 ? requestAnimationFrame(paso) : 0; };
+  viaje = requestAnimationFrame(paso);
+}
+addEventListener('wheel', e => {
+  const mouse = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 50 && e.wheelDeltaY % 120 === 0);
+  if (!mouse || e.ctrlKey || e.shiftKey || e.defaultPrevented || quieto.matches || $('dlg').open) { if (viaje) frenar(); return; }
+  e.preventDefault(); if (meta === null) { frenar(); y = puesto = scrollY; }
+  meta = Math.max(0, Math.min(tope(), (meta ?? y) + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
+  if (viaje) return; let ta;
+  const paso = t => { const dt = Math.min(50, t - (ta ?? t - 16)); ta = t; if (Math.abs(scrollY - puesto) > 2) return frenar();
+    poner(y + (meta - y) * (1 - Math.exp(-dt / 120))); if (Math.abs(meta - y) < .5) { poner(meta); return frenar(); } viaje = requestAnimationFrame(paso); };
+  viaje = requestAnimationFrame(paso);
+}, { passive: false });
+['pointerdown', 'touchstart', 'keydown'].forEach(n => addEventListener(n, () => viaje && frenar(), { passive: true }));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), el = a && $(a.hash.slice(1)); if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); history.pushState(null, '', a.hash); irA(el); el.tabIndex = -1; el.focus({ preventScroll: true });
+});
+
 /* pack */
 $('estante').innerHTML = CERVEZAS.map(e => `<li><button type="button" data-add="${e.id}" aria-label="Sumar ${e.nombre} al pack">${mini(e.id)}<span>${corto(e)}</span></button></li>`).join('');
 $('slots').innerHTML = Array.from({ length: 6 }, (_, i) => `<button type="button" data-q="${i}" style="left:${(50 + (i - 2.5) * 15.3 - 7.475).toFixed(2)}%" disabled aria-label="Lugar ${i + 1} libre"></button>`).join('');
@@ -119,7 +147,7 @@ document.addEventListener('click', ev => {
   else if (d.suelta) { sumar(por(d.suelta).nombre, 'botella de 500 ml', TIENDA.botella); document.querySelector('#vctl button:last-of-type').focus(); }
   else if (d.c) { const en = b.closest('#vctl') ? '#vctl' : '#items', c = cart[d.c]; c.q += +d.s; if (c.q < 1) cart.splice(d.c, 1); guardar(); pedido(); (document.querySelector(`${en} [data-c="${d.c}"][data-s="${d.s}"]`) || document.querySelector(`${en} button`) || $('cerrar')).focus(); }
 });
-$('abrir').onclick = abrir; $('cerrar').onclick = () => $('dlg').close(); $('irpack').onclick = () => { $('dlg').close(); $('pack').scrollIntoView(); }; $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('abrir').onclick = abrir; $('cerrar').onclick = () => $('dlg').close(); $('irpack').onclick = () => { $('dlg').close(); irA($('pack')); }; $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 document.querySelectorAll('[name=ent]').forEach(r => r.onchange = () => $('ldir').hidden = !$('envio').checked);
 $('fped').onsubmit = e => { e.preventDefault();
   const f = $('envio').checked && !$('dir').value.trim() ? ['dir', 'Escribí la dirección para el envío.'] : !$('nom').value.trim() ? ['nom', 'Escribí tu nombre para identificar el pedido.'] : !$('may').checked ? ['may', 'Confirmá que sos mayor de 18 años para pedir.'] : 0;
