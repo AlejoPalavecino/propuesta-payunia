@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payunia, cerveza artesanal de Mendoza (maqueta)</title>
+<meta name="description" content="Maqueta de tienda online preparada por Cumbres Digitales para Payunia.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fuentes/league.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.classList.add('cargando')</script>
+</head>
+<body>
+<div class="carga" id="carga" role="progressbar" aria-label="Cargando la tienda" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="copa"><div class="nivel" id="nivel"><svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V18q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V40Z"/></svg></div></div>
+  <p id="porc">0%</p>
+</div>
+
+<p class="aviso">Maqueta de Cumbres Digitales para Payunia. Los precios, las descripciones y las etiquetas traseras son de ejemplo.</p>
+<header>
+  <a class="marca" href="#inicio" aria-label="Payunia, inicio"><img src="img/nombre.webp" width="1400" height="364" alt="Payunia"></a>
+  <nav aria-label="Secciones"><a href="#pack">Armar un pack</a><a href="#regalos">Regalos</a><a href="#destilados">Destilados</a><a href="#barriles">Barriles</a></nav>
+  <button id="abrir" type="button">Pedido (<span id="n">0</span>)</button>
+</header>
+
+<main id="inicio">
+<section class="vitrina" id="vitrina" aria-label="Nuestras cervezas">
+  <div class="cielo" aria-hidden="true"></div>
+  <p class="gigante" id="gigante" aria-hidden="true"><span></span></p>
+  <picture class="capa lejos" data-prof=".10"><source media="(max-width:700px)" srcset="img/lejos-s.webp"><img src="img/lejos.webp" alt=""></picture>
+  <div class="bruma" aria-hidden="true"></div>
+  <picture class="capa cerca" data-prof=".02"><source media="(max-width:700px)" srcset="img/cerca-s.webp"><img src="img/cerca.webp" alt=""></picture>
+  <button class="lado ant" id="ant" type="button"><canvas></canvas></button>
+  <button class="lado sig" id="sig" type="button"><canvas></canvas></button>
+  <div class="escenario" id="escenario"><canvas id="principal" tabindex="0" role="slider" aria-label="Girar la botella" aria-valuemin="0" aria-valuemax="360"></canvas><img class="fija" id="fija" alt=""></div>
+  <div class="ficha">
+    <h1>Cerveza artesanal de Mendoza</h1>
+    <div aria-live="polite"><h2 class="sr" id="vnom"></h2><p id="vfra"></p></div>
+    <div class="compra"><span class="precio" id="vpre"></span><button class="btn" id="valpack" type="button">Sumar al pack</button><span id="vctl"></span></div>
+    <button class="lnk" id="dorso" type="button"></button>
+  </div>
+  <div class="estilos" id="estilos" role="group" aria-label="Elegir cerveza"></div>
+</section>
+
+<section class="pack" id="pack">
+  <div class="tit"><h2>Armá tu pack de seis</h2><p>Tocá una botella y va al cajón. Pueden ser todas iguales o surtidas.</p></div>
+  <ul class="estante" id="estante"></ul>
+  <div class="mesa">
+    <div class="cajon" id="cajon"><img src="img/cajon-fondo.webp" alt="" loading="lazy"><div class="slots" id="slots"></div><img class="frente" src="img/cajon-frente.webp" alt="" loading="lazy"></div>
+    <div class="acc"><p id="estado" aria-live="polite"></p><button class="btn" id="sumapack" type="button"></button><button class="lnk" id="surtido" type="button"></button></div>
+  </div>
+</section>
+
+<section class="foto regalo" id="regalos">
+  <picture><source media="(max-width:700px)" srcset="img/regalo-s.webp"><img src="img/regalo.webp" alt="Tres cervezas Payunia y un vaso servido, con el nombre de la marca" loading="lazy"></picture>
+  <form id="fregalo"><h2>Tres cervezas y el vaso, para regalar</h2>
+    <p>Para el brindis de Año Nuevo, para Reyes o para caer a un asado con algo mejor que hielo.</p>
+    <fieldset><legend class="sr">Elegí las tres cervezas</legend><div class="tres" id="tres"></div></fieldset>
+    <label for="dedi"><span>Tarjeta <small>(opcional)</small></span><input id="dedi" maxlength="90" placeholder="Feliz año, Marcos"></label>
+    <div class="compra"><span class="precio" id="pest"></span><button class="btn">Sumar el regalo</button></div>
+  </form>
+</section>
+
+<section class="foto destilados" id="destilados">
+  <picture><source media="(max-width:700px)" srcset="img/destilados-s.webp"><img src="img/destilados.webp" alt="Tres botellas de destilado con la etiqueta sin completar" loading="lazy"></picture>
+  <div class="txt"><h2>Destilados de la casa</h2><p>Este lugar queda reservado para su carta. Nos pasan nombre, medida, foto y precio de cada destilado, y los modelamos en 3D como las cervezas.</p></div>
+</section>
+
+<section class="barriles" id="barriles">
+  <div class="tit"><h2>Barriles y chopera para fiestas y negocios</h2><p>Para eventos, bares, restaurantes, vinotecas y comercios. Contanos qué necesitás y te respondemos con disponibilidad y precio.</p></div>
+  <form id="fbarril">
+    <fieldset><legend class="sr">Tamaño del barril</legend><div class="lit" id="lit"></div></fieldset>
+    <div class="datos"><label for="estb">Estilo<select id="estb"></select></label><label for="para">Es para<select id="para"><option>Un evento</option><option>Mi negocio</option></select></label><label for="fecha">Fecha<input type="date" id="fecha"></label><button class="btn osc">Sumar la consulta</button></div>
+  </form>
+</section>
+</main>
+
+<footer>
+  <picture class="capa"><source media="(max-width:700px)" srcset="img/lejos-s.webp"><img src="img/lejos.webp" alt="" loading="lazy"></picture>
+  <div class="pie"><img src="img/logo.webp" width="1012" height="730" alt="Payunia, Tierra de Volcanes. Cerveza artesanal" loading="lazy">
+  <div><p>Severo del Castillo 5050, Los Corralitos, Guaymallén, Mendoza. <a href="https://www.google.com/maps/search/?api=1&amp;query=Payunia+Severo+del+Castillo+5050+Los+Corralitos+Mendoza">Ver en el mapa</a></p><p>WhatsApp 261 512-3839</p><p><a href="https://www.instagram.com/payunia.cervezaartesanal/">Instagram @payunia.cervezaartesanal</a></p></div>
+  <p class="leg">Beber con moderación. Prohibida su venta a menores de 18 años.</p></div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="c">
+  <div class="top"><h2 id="dt">Tu pedido</h2><button class="lnk" id="cerrar" type="button">Cerrar</button></div>
+  <div id="vacio"><p>Todavía no hay nada. Empezá por un pack de seis.</p><button class="btn osc" id="irpack" type="button">Armar un pack</button></div>
+  <form id="fped" novalidate>
+    <ul class="items" id="items"></ul>
+    <p class="total"><span>Total</span><span class="precio" id="total"></span></p>
+    <fieldset><legend class="sr">Entrega</legend><div class="ent"><label><input type="radio" name="ent" id="retiro" value="r" checked>Retiro en Corralitos</label><label><input type="radio" name="ent" id="envio" value="e">Envío a domicilio</label></div></fieldset>
+    <label for="dir" id="ldir" hidden>Dirección y localidad<input id="dir" autocomplete="street-address"></label>
+    <label for="nom">Nombre<input id="nom" autocomplete="name"></label>
+    <label for="nota"><span>Aclaraciones <small>(opcional)</small></span><input id="nota"></label>
+    <label class="chk" for="may"><input type="checkbox" id="may">Soy mayor de 18 años</label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button class="btn osc">Enviar pedido</button>
+  </form>
+  <div id="listo" hidden>
+    <p>En la tienda real se abre WhatsApp con este mensaje ya escrito. A ustedes les llega así:</p>
+    <div class="chat"><pre id="msg"></pre></div>
+    <a class="btn osc" id="wa" target="_blank" rel="noopener">Probarlo en WhatsApp</a>
+    <button class="lnk" id="volver" type="button">Volver al pedido</button>
+  </div>
+</div></dialog>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="js/datos.js"></script><script src="js/botella.js"></script><script src="js/tienda.js"></script>
+</body></html>
